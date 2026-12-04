@@ -20,4 +20,23 @@ public class Usuario
 
         Colecciones[nombre] = new List<Videojuego>();
     }
+
+    public void AgregarJuegoAColeccion(string nombre, Videojuego juego)
+    {
+        if (!Colecciones.TryGetValue(nombre, out var lista))
+            throw new KeyNotFoundException($"La colección '{nombre}' no existe.");
+
+        if (!lista.Contains(juego))
+            lista.Add(juego);
+    }
+
+    public bool EliminarColeccion(string nombre) => Colecciones.Remove(nombre);
+
+    public List<Videojuego> ObtenerColeccion(string nombre)
+    {
+        if (!Colecciones.TryGetValue(nombre, out var lista))
+            throw new KeyNotFoundException($"La colección '{nombre}' no existe.");
+
+        return lista;
+    }
 }
