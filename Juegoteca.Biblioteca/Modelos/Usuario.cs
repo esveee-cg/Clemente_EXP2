@@ -39,4 +39,28 @@ public class Usuario
 
         return lista;
     }
+
+    public int ContarJuegos()
+    {
+        int total = 0;
+        foreach (var lista in Colecciones.Values)
+            total += lista.Count;
+        return total;
+    }
+
+    public void MostrarColecciones()
+    {
+        if (Colecciones.Count == 0)
+        {
+            Console.WriteLine("No tienes colecciones.");
+            return;
+        }
+
+        foreach (var (nombre, juegos) in Colecciones)
+        {
+            Console.WriteLine($"Colección: {nombre} ({juegos.Count} juegos)");
+            foreach (var juego in juegos)
+                Console.WriteLine($"  - {juego}");
+        }
+    }
 }
