@@ -41,8 +41,37 @@ public partial class GestorVideojuegos
         return i + 1;
     }
 
-    public List<Videojuego> MergeSort(List<Videojuego> lista) =>
-        throw new NotImplementedException("Se implementa en feature/algoritmos.");
+    // Retorna una NUEVA lista ordenada por HorasJuego, sin modificar la original.
+    public List<Videojuego> MergeSort(List<Videojuego> lista)
+    {
+        ArgumentNullException.ThrowIfNull(lista);
+        return MergeSortPor(lista, (a, b) => a.HorasJuego.CompareTo(b.HorasJuego));
+    }
+
+    private static List<Videojuego> MergeSortPor(List<Videojuego> lista, Comparison<Videojuego> comparar)
+    {
+        if (lista.Count <= 1)
+            return new List<Videojuego>(lista);
+
+        int mitad = lista.Count / 2;
+        var izquierda = MergeSortPor(lista.GetRange(0, mitad), comparar);
+        var derecha = MergeSortPor(lista.GetRange(mitad, lista.Count - mitad), comparar);
+
+        var resultado = new List<Videojuego>(lista.Count);
+        int i = 0, j = 0;
+
+        while (i < izquierda.Count && j < derecha.Count)
+        {
+            if (comparar(izquierda[i], derecha[j]) <= 0)
+                resultado.Add(izquierda[i++]);
+            else
+                resultado.Add(derecha[j++]);
+        }
+        while (i < izquierda.Count) resultado.Add(izquierda[i++]);
+        while (j < derecha.Count) resultado.Add(derecha[j++]);
+
+        return resultado;
+    }
 
     public int BusquedaBinaria(string titulo) =>
         throw new NotImplementedException("Se implementa en feature/algoritmos.");
