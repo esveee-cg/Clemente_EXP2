@@ -33,3 +33,36 @@ Juegoteca.sln
 ├── README.md
 └── .gitignore
 ```
+
+## Requisitos
+
+- .NET 8 SDK
+- Visual Studio 2022 (opcional)
+
+## Cómo usarlo
+
+```
+dotnet build
+dotnet test
+dotnet run --project Juegoteca.Consola
+```
+
+## Ramas
+
+Una rama por implementación, cada una con sus pruebas, integrada a `main` con un commit de merge:
+
+| Rama | Contenido |
+|---|---|
+| `feature/solucion` | Solución `.sln`, 3 proyectos y referencias |
+| `feature/interfaces` | `IVideojuego`, `IGestorVideojuegos`, `IExportador` |
+| `feature/videojuego` | Clase `Videojuego` |
+| `feature/usuario` | Clase `Usuario` y sus colecciones |
+| `feature/gestor` | `GestorVideojuegos`: catálogo y búsqueda |
+| `feature/datos-prueba` | `DatosPrueba`, `ExportadorPrueba` y pruebas de `Usuario` y `GestorVideojuegos` |
+| `feature/algoritmos` | QuickSort, MergeSort y búsqueda binaria |
+| `feature/exportador` | `ExportadorTxt` |
+| `feature/servicio` | `ServicioVideojuegos` |
+| `feature/menu` | `Program.cs`: inicialización y menú |
+| `docs/readme` | README completo |
+
+La versión final está etiquetada como `v1.0` en `main`.
