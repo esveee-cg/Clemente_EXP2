@@ -73,6 +73,25 @@ public partial class GestorVideojuegos
         return resultado;
     }
 
-    public int BusquedaBinaria(string titulo) =>
-        throw new NotImplementedException("Se implementa en feature/algoritmos.");
+    // Ordena por Titulo una COPIA del catálogo y retorna el índice del juego en esa copia, o -1.
+    public int BusquedaBinaria(string titulo)
+    {
+        if (string.IsNullOrWhiteSpace(titulo))
+            return -1;
+
+        var ordenada = MergeSortPor(JuegosDisponibles,
+            (a, b) => string.Compare(a.Titulo, b.Titulo, StringComparison.OrdinalIgnoreCase));
+
+        int bajo = 0, alto = ordenada.Count - 1;
+        while (bajo <= alto)
+        {
+            int medio = bajo + (alto - bajo) / 2;
+            int comparacion = string.Compare(ordenada[medio].Titulo, titulo, StringComparison.OrdinalIgnoreCase);
+
+            if (comparacion == 0) return medio;
+            if (comparacion < 0) bajo = medio + 1;
+            else alto = medio - 1;
+        }
+        return -1;
+    }
 }
